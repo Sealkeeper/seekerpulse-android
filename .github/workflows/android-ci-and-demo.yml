@@ -1,0 +1,94 @@
+name: Android CI & MWA Emulator Demo
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore:
+      - 'docs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-mwa-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Generate non-secret release signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/seekerpulse-release.jks" \
+            -storepass seekerpulse2026 \
+            -keypass seekerpulse2026 \
+            -alias seekerpulse \
+            -keyalg RSA -keysize 2048 -validity 3650 \
+            -dname "CN=SeekerPulse, OU=SolanaMobile, O=Sealkeeper, L=Singapore, C=SG"
+
+      - name: Run Unit Tests & Build Debug + Signed Release APKs
+        env:
+          SEEKERPULSE_KEYSTORE_PATH: ${{ runner.temp }}/seekerpulse-release.jks
+          SEEKERPULSE_KEYSTORE_PASS: seekerpulse2026
+          SEEKERPULSE_KEY_ALIAS: seekerpulse
+          SEEKERPULSE_KEY_PASS: seekerpulse2026
+        run: |
+          chmod +x gradlew scripts/run_emulator_demo.sh
+          ./gradlew testDebugUnitTest assembleDebug assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/seekerpulse-v1.0.apk
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/seekerpulse-debug.apk
+          ls -lh app/build/outputs/apk/release/seekerpulse-v1.0.apk app/build/outputs/apk/debug/seekerpulse-debug.apk
+
+      - name: Enable KVM permissions
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run MWA FakeWallet E2E Demo & Screenrecord on Android 34 Emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          disable-animations: false
+          script: bash scripts/run_emulator_demo.sh app/build/outputs/apk/release/seekerpulse-v1.0.apk demo_out
+
+      - name: Upload APK, Screenrecord & Screenshots Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: seekerpulse-ci-artifacts
+          path: |
+            app/build/outputs/apk/release/seekerpulse-v1.0.apk
+            app/build/outputs/apk/debug/seekerpulse-debug.apk
+            demo_out/seekerpulse_raw.mp4
+            demo_out/*.png
+          if-no-files-found: error
+
+      - name: Publish GitHub Release v1.0.0 with seekerpulse-v1.0.apk
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: SeekerPulse v1.0.0 — Native Solana MWA + CoinGecko APK
+          body: |
+            Native Android Kotlin + Jetpack Compose + Solana Mobile Wallet Adapter (`2.0.3`) release build for **Superteam × CoinGecko — Long Tail: Seeker Mobile Apps with Coingecko Data**.
+            - Signed installable APK: `seekerpulse-v1.0.apk`
+            - Verified in CI on Android 34 KVM emulator with Solana Mobile `FakeWallet` MWA authorization & Ed25519 message signing.
+          files: |
+            app/build/outputs/apk/release/seekerpulse-v1.0.apk
+            app/build/outputs/apk/debug/seekerpulse-debug.apk

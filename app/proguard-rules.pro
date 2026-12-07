@@ -1,0 +1,2 @@
+-keep class com.solana.mobilewalletadapter.** { *; }
+-keep class com.seekerpulse.app.model.** { *; }

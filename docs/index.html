@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeekerPulse — Native Solana Mobile Token &amp; Risk Radar</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070B12'/%3E%3Cpolygon points='32,8 54,20 54,44 32,56 10,44 10,20' fill='%239945FF'/%3E%3Cpolyline points='16,33 24,33 28,22 35,43 40,29 48,33' fill='none' stroke='%2314F195' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: #0f1623;
+      --surface-2: #162033;
+      --border: #23324d;
+      --green: #14f195;
+      --purple: #9945ff;
+      --cyan: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: rgba(153, 69, 255, 0.2);
+      border: 1px solid var(--purple);
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .hero {
+      background: linear-gradient(145deg, #0f1623 0%, #111b2e 60%, #15122b 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3.6vw, 2.5rem);
+      line-height: 1.18;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 1rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #031810;
+    }
+    .btn-secondary {
+      background: rgba(153, 69, 255, 0.22);
+      border-color: var(--purple);
+      color: var(--text);
+    }
+    .btn-outline {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .pill {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .section-title {
+      margin: 28px 0 14px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .video-card video {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 12px;
+      display: block;
+      background: #000;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      min-width: 0;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--green);
+    }
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .card ul {
+      padding-left: 18px;
+      margin: 6px 0 0;
+    }
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .shot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      min-width: 0;
+    }
+    .shot img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      border: 1px solid #1e293b;
+    }
+    .shot-cap {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .shot-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+      color: var(--cyan);
+      overflow-wrap: anywhere;
+    }
+    footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <strong style="font-size:1.15rem;">SeekerPulse</strong>
+        <span class="brand-badge">NATIVE ANDROID · MWA 2.0.3</span>
+      </div>
+      <div style="font-size:0.86rem; color: var(--muted);">
+        Superteam × CoinGecko — Long Tail: Seeker Mobile Apps
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Native Solana Mobile Token &amp; Risk Radar</h1>
+      <p>
+        Built 100% natively in <strong>Kotlin + Jetpack Compose + Material 3</strong> with official
+        <strong>Solana Mobile Wallet Adapter (<code>mobile-wallet-adapter-clientlib-ktx:2.0.3</code>)</strong>,
+        live <strong>CoinGecko API v3</strong> market telemetry, and real-time <strong>Solana JSON-RPC</strong> SPL Mint inspection.
+        Zero WebView, zero wrappers, zero hardcoded API keys.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Sealkeeper/seekerpulse-android/releases/download/v1.0.0/seekerpulse-v1.0.apk">
+          Download Signed APK (v1.0.0)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/Sealkeeper/seekerpulse-android">
+          GitHub Repository
+        </a>
+        <a class="btn btn-outline" href="https://github.com/Sealkeeper/seekerpulse-android/actions/runs/47880769311">
+          Verified CI &amp; KVM Emulator Run
+        </a>
+      </div>
+      <div class="pill-row">
+        <span class="pill">Kotlin 2.0 + Jetpack Compose</span>
+        <span class="pill">Solana MWA 2.0.3 (FakeWallet / Phantom / Seed Vault)</span>
+        <span class="pill">CoinGecko Solana Ecosystem API</span>
+        <span class="pill">Mainnet-Beta &amp; Devnet RPC Switch</span>
+        <span class="pill">Android 34 KVM Tested</span>
+      </div>
+    </section>
+
+    <h2 class="section-title">Narrated Android 34 Emulator Walkthrough (73s)</h2>
+    <div class="video-card">
+      <video controls preload="metadata" poster="assets/01_radar_live.png">
+        <source src="SeekerPulse_Solana_Mobile_Demo.mp4" type="video/mp4" />
+        Your browser does not support HTML5 video.
+      </video>
+    </div>
+
+    <h2 class="section-title">Data Flow &amp; Native Architecture</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. CoinGecko Live Market Radar</h3>
+        <p>
+          Queries <code>/api/v3/coins/markets?category=solana-ecosystem</code> with 60s local caching and retry backoff.
+          Computes a 0–100 risk score across <strong>Liquidity/MCap</strong>, <strong>FDV dilution</strong>, and <strong>24h volatility</strong>.
+          Optional Demo/Pro API keys are user-entered in Settings only.
+        </p>
+      </div>
+      <div class="card">
+        <h3>2. Solana RPC On-Chain Inspector</h3>
+        <p>
+          Pairs CoinGecko valuation ratios with live Solana JSON-RPC <code>getAccountInfo(jsonParsed)</code>
+          queries to audit <strong>Mint Authority</strong>, <strong>Freeze Authority</strong>, decimals, and supply across Mainnet-Beta &amp; Devnet.
+        </p>
+      </div>
+      <div class="card">
+        <h3>3. Seeker Wallet &amp; MWA 2.0 Vault</h3>
+        <p>
+          Uses <code>ActivityResultSender</code> + <code>MobileWalletAdapter</code> to connect to MWA wallets,
+          fetch live SOL balances via <code>getBalance</code>, and execute <code>signMessagesDetached</code>
+          for Ed25519 verification &amp; Watchlist Sync receipts.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="section-title">Real Android 34 KVM Emulator Captures (FakeWallet MWA E2E)</h2>
+    <div class="shots-grid">
+      <div class="shot">
+        <img src="assets/01_radar_live.png" alt="SeekerPulse CoinGecko Live Radar" />
+        <div class="shot-cap">Tab 1 · CoinGecko Live Radar</div>
+        <div class="shot-sub">25 live Solana tokens scored in real time</div>
+      </div>
+      <div class="shot">
+        <img src="assets/02_inspector_onchain.png" alt="SeekerPulse Solana RPC Mint Inspector" />
+        <div class="shot-cap">Tab 2 · On-Chain SPL Inspector</div>
+        <div class="shot-sub">Live Jupiter (JUP) Mint &amp; Freeze check</div>
+      </div>
+      <div class="shot">
+        <img src="assets/04_mwa_fakewallet_authorize.png" alt="Solana Mobile FakeWallet Authorize Popup" />
+        <div class="shot-cap">MWA 2.0 · FakeWallet Authorize</div>
+        <div class="shot-sub">Real system wallet authorization dialog</div>
+      </div>
+      <div class="shot">
+        <img src="assets/06_mwa_fakewallet_sign.png" alt="Solana Mobile FakeWallet Sign Message Popup" />
+        <div class="shot-cap">MWA 2.0 · FakeWallet Sign</div>
+        <div class="shot-sub">Detached Ed25519 message payload prompt</div>
+      </div>
+      <div class="shot">
+        <img src="assets/07_wallet_signed_receipt.png" alt="SeekerPulse Wallet Connected & Signed Receipt" />
+        <div class="shot-cap">Tab 3 · MWA Receipt Verified</div>
+        <div class="shot-sub">Base58 pubkey, SOL balance &amp; receipt</div>
+      </div>
+      <div class="shot">
+        <img src="assets/08_watchlist_synced.png" alt="SeekerPulse Watchlist Sync Ed25519 Signature" />
+        <div class="shot-cap">Watchlist Sync Attestation</div>
+        <div class="shot-sub">Full Base58 Ed25519 signature output</div>
+      </div>
+    </div>
+
+    <footer>
+      <span>Market data powered by CoinGecko API • Built for Solana Seeker</span>
+      <span><a href="https://github.com/Sealkeeper/seekerpulse-android">Sealkeeper/seekerpulse-android</a></span>
+    </footer>
+  </div>
+</body>
+</html>

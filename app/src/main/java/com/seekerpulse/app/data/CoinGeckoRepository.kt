@@ -63,6 +63,7 @@ class CoinGeckoRepository(
                     reqBuilder.header(headerName, apiKey)
                 }
 
+                var stopRetrying = false
                 try {
                     httpClient.newCall(reqBuilder.build()).execute().use { resp ->
                         if (resp.isSuccessful) {
@@ -81,13 +82,14 @@ class CoinGeckoRepository(
                         } else {
                             lastError = "CoinGecko HTTP ${resp.code}"
                             if (resp.code != 429 && resp.code < 500) {
-                                break
+                                stopRetrying = true
                             }
                         }
                     }
                 } catch (e: Exception) {
                     lastError = e.message ?: "Network error"
                 }
+                if (stopRetrying) break
             }
 
             if (!cachedJson.isNullOrBlank()) {

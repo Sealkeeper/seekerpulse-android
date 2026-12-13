@@ -1,12 +1,14 @@
 # SeekerPulse — Native Solana Mobile Token & Risk Radar
 
-> **Built for Superteam × CoinGecko — Long Tail: Seeker Mobile Apps with Coingecko Data**  
-> 100% Native Android **Kotlin + Jetpack Compose + Material 3 + Solana Mobile Wallet Adapter (`2.0.3`) + Solana JSON-RPC + CoinGecko API v3**. Zero WebView, zero wrappers, zero hardcoded API keys.
+> **Built for Superteam × CoinGecko — Long Tail: Seeker Mobile Apps with CoinGecko Data**  
+> 100% Native Android **Kotlin + Jetpack Compose + Material 3 + Solana Mobile Wallet Adapter (`2.0.3`) + Solana JSON-RPC + [CoinGecko API](https://www.coingecko.com/en/api) v3**. Zero WebView, zero wrappers, zero hardcoded API keys.
 
 [![Android CI & MWA Emulator Demo](https://github.com/Sealkeeper/seekerpulse-android/actions/workflows/android-ci-and-demo.yml/badge.svg)](https://github.com/Sealkeeper/seekerpulse-android/actions/workflows/android-ci-and-demo.yml)
 
-- **Live Showcase Page**: https://sealkeeper.github.io/seekerpulse-android/
-- **Direct APK Download (`v1.0.0`)**: https://github.com/Sealkeeper/seekerpulse-android/releases/download/v1.0.0/seekerpulse-v1.0.apk
+- **Live Showcase Page**: **[https://sealkeeper.github.io/seekerpulse-android/](https://sealkeeper.github.io/seekerpulse-android/)**
+- **Video Demo (73s Narrated Android 34 KVM MWA Walkthrough)**: **[https://sealkeeper.github.io/seekerpulse-android/SeekerPulse_Solana_Mobile_Demo.mp4](https://sealkeeper.github.io/seekerpulse-android/SeekerPulse_Solana_Mobile_Demo.mp4)**
+- **Direct APK Download (`v1.0.0`)**: **[https://github.com/Sealkeeper/seekerpulse-android/releases/download/v1.0.0/seekerpulse-v1.0.apk](https://github.com/Sealkeeper/seekerpulse-android/releases/download/v1.0.0/seekerpulse-v1.0.apk)**
+- **Data Attribution**: Live Solana ecosystem market & valuation data powered by **[CoinGecko API](https://www.coingecko.com/en/api)**.
 
 ---
 
